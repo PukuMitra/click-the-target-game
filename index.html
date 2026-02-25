@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click The Target</title>
+  <style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top, #1e3c72, #0f2027);
+    color: white;
+    text-align: center;
+  }
+
+  h1 {
+    margin-top: 20px;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+  }
+
+  #info {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    padding: 10px 20px;
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  }
+
+  #gameArea {
+    position: relative;
+    width: 800px;
+    height: 500px;
+    margin: 20px auto;
+    background: linear-gradient(135deg, #2c3e50, #4ca1af);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    border: 3px solid rgba(255,255,255,0.2);
+  }
+
+  #target {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #ff4b2b, #ff0000);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 
+      0 0 15px #ff0000,
+      0 0 30px #ff4b2b,
+      inset 0 0 10px rgba(255,255,255,0.6);
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+  }
+
+  #target:hover {
+    transform: scale(1.1);
+    box-shadow: 
+      0 0 25px #ff0000,
+      0 0 50px #ff4b2b,
+      inset 0 0 15px rgba(255,255,255,0.8);
+  }
+
+  button {
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  }
+
+  button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+</style>
+</head>
+<body>
+
+  <h1>🎯 Click The Target</h1>
+  <div id="info">
+    Score: <span id="score">0</span> |
+    Time: <span id="time">30</span>
+  </div>
+
+  <div id="gameArea">
+    <div id="target"></div>
+  </div>
+
+  <button onclick="startGame()">Start Game</button>
+
+  <script src="game.js"></script>
+</body>
+</html>
